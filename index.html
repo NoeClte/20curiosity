@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responde con IA — Preguntas Populares</title>
+  <meta name="description" content="Página web que responde con IA a preguntas populares en Google España. Escribe tu pregunta o elige una de la lista y obtén una respuesta clara y estructurada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Responde con IA — Preguntas Populares" />
+  <meta property="og:description" content="Elige una pregunta popular o escribe la tuya. La IA ofrece respuestas claras en español (España)." />
+  <meta property="og:type" content="website" />
+
+  <!-- FAQ Schema (JSON-LD) minimal para SEO) -->
+  <script type="application/ld+json" id="faq-jsonld"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="spark">★</span>
+      <h1>Responde con IA</h1>
+    </div>
+    <button id="btnSettings" class="btn ghost">⚙️ Ajustes</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Respuestas claras a preguntas populares</h2>
+      <p class="sub">Selecciona una de la lista o escribe tu propia pregunta. Las respuestas se generan con IA en español (España).</p>
+
+      <form id="askForm" class="ask">
+        <input id="qInput" type="text" placeholder="Escribe tu pregunta..." aria-label="Pregunta" />
+        <button class="btn" id="btnAsk" type="submit">Responder</button>
+      </form>
+
+      <div class="disclaimer">
+        ⚠️ <strong>Aviso:</strong> La información ofrecida por la IA es educativa. Para dudas <em>médicas, legales, financieras o de seguridad</em> consulta a un profesional cualificado.
+      </div>
+    </section>
+
+    <section class="grid">
+      <aside class="panel">
+        <h3>Preguntas populares</h3>
+        <div id="qList" class="q-list" role="list"></div>
+      </aside>
+
+      <article class="panel answer">
+        <div id="status" class="status">Escribe o elige una pregunta para ver la respuesta.</div>
+        <div id="answer" class="answer-content" hidden></div>
+        <div id="copyRow" class="copy-row" hidden>
+          <button id="btnCopy" class="btn ghost small">Copiar respuesta</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="year"></span> Responde con IA — Hecho para España (es-ES)</div>
+    <a href="#" id="btnExport">Exportar esta respuesta como .md</a>
+  </footer>
+
+  <!-- Settings Modal -->
+  <dialog id="settings">
+    <form method="dialog" class="settings-card">
+      <h3>Configuración</h3>
+      <label class="stack">
+        <span>Proveedor</span>
+        <select id="provider">
+          <option value="openai" selected>OpenAI (compatible)</option>
+          <option value="openrouter">OpenRouter (OpenAI-compatible)</option>
+          <option value="none">Sin API (modo demo)</option>
+        </select>
+      </label>
+
+      <label class="stack">
+        <span>API Key</span>
+        <input id="apiKey" type="password" placeholder="sk-..." />
+        <small>No se envía a nuestros servidores; se guarda localmente en tu navegador.</small>
+      </label>
+
+      <label class="stack" id="rowBaseUrl" hidden>
+        <span>Base URL (opcional)</span>
+        <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+      </label>
+
+      <label class="stack">
+        <span>Modelo</span>
+        <input id="model" type="text" value="gpt-4o-mini" />
+        <small>Puedes cambiarlo por el modelo que prefieras.</small>
+      </label>
+
+      <menu class="actions">
+        <button value="cancel" class="btn ghost">Cerrar</button>
+        <button id="saveSettings" value="default" class="btn">Guardar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
